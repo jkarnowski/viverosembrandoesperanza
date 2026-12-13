@@ -1,6 +1,5 @@
 // Nursery contact details, used across the site.
-// TODO before launch: register viverosembrandoesperanza.cl and create the hola@ mailbox,
-// and replace the WhatsApp placeholder with the real number.
+// TODO before launch: register viverosembrandoesperanza.cl and create the hola@ mailbox.
 
 export const site = {
   name: 'Vivero Sembrando Esperanza',
@@ -8,8 +7,8 @@ export const site = {
   legalName: '',
   rut: '',
   email: 'hola@viverosembrandoesperanza.cl',
-  /** Digits only, with country code, no "+" (used for wa.me links). TODO: real number. */
-  whatsapp: '56900000000',
+  /** Digits only, with country code, no "+" (used for wa.me links). Shown as +56 9 4747 2553. */
+  whatsapp: '56947472553',
   /** Only the town is published; the exact location is sent when a visit is confirmed. */
   address: {
     city: 'Villarrica, Región de La Araucanía',
