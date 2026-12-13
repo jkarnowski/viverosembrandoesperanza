@@ -64,19 +64,6 @@ const facts = [
           <p>{data.uses[lang]}</p>
 
           <h2>{t(lang, 'species.formats')}</h2>
-          <ul class="formats">
-            {
-              data.formats.map((f) => (
-                <li>
-                  <span class="format-name">{f.name}</span>
-                  {f.units !== undefined && f.stock !== 'agotado' && (
-                    <span class="units">{f.units} {t(lang, 'species.units')}</span>
-                  )}
-                  <StockBadge stock={f.stock} lang={lang} />
-                </li>
-              ))
-            }
-          </ul>
           <p class="note">{t(lang, 'species.stockNote')}</p>
 
           <h2>{t(lang, 'species.months')}</h2>
@@ -93,19 +80,13 @@ const facts = [
             }
           </dl>
 
-          {
-            stock === 'agotado' ? (
-              <p class="unavailable">{t(lang, 'stock.agotado')}</p>
-            ) : (
-              <a
-                class="button"
-                href={whatsappLink(`${t(lang, 'species.askMessage')} ${name} (${data.scientificName}).`)}
-                rel="noopener"
-              >
-                {t(lang, 'species.ask')}
-              </a>
-            )
-          }
+          <a
+            class="button"
+            href={whatsappLink(`${t(lang, 'species.askMessage')} ${name} (${data.scientificName}).`)}
+            rel="noopener"
+          >
+            {t(lang, 'species.ask')}
+          </a>
         </div>
       </div>
     </div>

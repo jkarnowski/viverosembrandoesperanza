@@ -2,7 +2,13 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
 
 export type Species = CollectionEntry<'species'>;
-export type Stock = Species['data']['formats'][number]['stock'];
+
+/**
+ * Availability is the same for every species and shown without numbers: all plants germinated
+ * from May 2026 and are available from April 2027. Never publish counts per species.
+ * Uses the existing "proximamente" badge style; its label is 'stock.proximamente' in ui.ts.
+ */
+export type Stock = 'proximamente';
 
 /** All species, sorted by name in the given language. */
 export async function getSpecies(lang: Lang) {
@@ -14,11 +20,7 @@ export function formatHeight([min, max]: [number, number]) {
   return min === max ? `${min} m` : `${min}–${max} m`;
 }
 
-/** Best stock status across a species' pot sizes (same rule as the Lovable MVP). */
-export function overallStock(species: Species): Stock {
-  const stocks = species.data.formats.map((f) => f.stock);
-  for (const s of ['disponible', 'pocas', 'proximamente'] as const) {
-    if (stocks.includes(s)) return s;
-  }
-  return 'agotado';
+/** Availability shown for a species (currently the same for all). */
+export function overallStock(_species: Species): Stock {
+  return 'proximamente';
 }

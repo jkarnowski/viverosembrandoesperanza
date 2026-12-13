@@ -31,17 +31,7 @@ const species = defineCollection({
     photo: z.string().optional(),
     /** Credit line for photos that aren't the nursery's own. */
     photoCredit: z.string().optional(),
-    /** Pot sizes on offer and their stock. `units` is shown when set. */
-    formats: z
-      .array(
-        z.object({
-          name: z.string(),
-          stock: z.enum(['disponible', 'pocas', 'agotado', 'proximamente']),
-          units: z.number().int().nonnegative().optional(),
-        }),
-      )
-      .min(1),
-    /** Months (1–12) when the species is sold and planted. */
+    /** Recommended planting months (1–12). Never put stock or unit counts in species files. */
     months: z.array(z.number().int().min(1).max(12)).min(1),
     /** Shown on the home page when true. */
     featured: z.boolean().default(false),

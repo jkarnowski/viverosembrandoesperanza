@@ -13,9 +13,6 @@ soil: { es: 'Variado, tolera suelos pobres', en: 'Varied, tolerates poor soil' }
 frost: { es: 'Resistente (-12 °C)', en: 'Hardy (-12 °C)' }
 photo: maiten-arbol.jpg
 photoCredit: 'Foto: Pdassori, Wikimedia Commons (CC BY-SA 4.0)'
-formats:
-  - { name: 'Bolsa 1 L', stock: disponible, units: 380 }
-  - { name: 'Maceta 5 L', stock: disponible, units: 60 }
 months: [4, 5, 6, 7, 8, 9]
 summary:
   es: Árbol elegante de ramas colgantes, muy adaptable.

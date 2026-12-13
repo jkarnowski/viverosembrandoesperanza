@@ -21,8 +21,7 @@ const year = new Date().getFullYear();
       <p class="soft">{t(lang, 'footer.seasonBody')}</p>
       <p class="heading">{t(lang, 'nav.contact')}</p>
       <p class="soft">
-        <a href={`mailto:${site.email}`}>{site.email}</a><br />
-        <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </div>
     <div>
@@ -32,13 +31,16 @@ const year = new Date().getFullYear();
         <a href={href(lang, 'seasons')}>{t(lang, 'nav.seasons')}</a><br />
         <a href={href(lang, 'services')}>{t(lang, 'nav.services')}</a><br />
         <a href={href(lang, 'about')}>{t(lang, 'nav.about')}</a><br />
-        <a href={site.instagram} rel="noopener">Instagram</a>
+        <a href={href(lang, 'privacy')}>{t(lang, 'footer.privacy')}</a>
+        {site.instagram && <><br /><a href={site.instagram} rel="noopener">Instagram</a></>}
       </p>
       <a class="wa" href={whatsappLink(t(lang, 'contact.whatsappMessage'))} rel="noopener">{t(lang, 'contact.whatsapp')}</a>
     </div>
   </div>
   <div class="container legal">
-    <small>© {year} {site.name}. {t(lang, 'footer.rights')}</small>
+    <small>
+      © {year} {site.legalName || site.name}{site.rut && ` · RUT ${site.rut}`}. {t(lang, 'footer.rights')}
+    </small>
   </div>
 </footer>
 
