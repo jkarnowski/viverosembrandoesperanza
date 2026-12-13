@@ -9,9 +9,10 @@ Todo comenzó en el campo familiar a las afueras de Lautaro, donde el padre de P
 
 ## Lo que hacemos
 
-- Producimos plantines de árboles nativos de la zona central y sur de Chile, en pedidos desde 500 unidades.
-- Abastecemos proyectos de reforestación y restauración ecológica.
-- Cuidamos los árboles durante su primer año en terreno (y hasta 5 años en proyectos institucionales), combinando el trabajo de nuestro equipo con tecnología de monitoreo.
+- Cultivamos árboles nativos desde semilla en nuestro vivero de Villarrica.
+- Abastecemos proyectos de reforestación y restauración ecológica, con pedidos desde 500 árboles y entregas desde abril de 2027.
+- Si el proyecto lo necesita, sumamos servicios adicionales: búsqueda de terreno (compra o arriendo), plantación y cuidado de los árboles.
+- Estamos formando una red de conservacionistas de tierras, especialistas en sustentabilidad y amantes de los árboles.
 
 ## Por qué lo hacemos
 

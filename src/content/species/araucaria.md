@@ -13,10 +13,6 @@ leaf: evergreen
 soil: { es: 'Volcánico, bien drenado', en: 'Volcanic, well drained' }
 frost: { es: 'Muy resistente (-20 °C)', en: 'Very hardy (-20 °C)' }
 photo: pinones-araucaria.jpg
-formats:
-  - { name: 'Bolsa 1 L (1 año)', stock: disponible, units: 320 }
-  - { name: 'Maceta 5 L (3 años)', stock: pocas, units: 18 }
-  - { name: 'Maceta 20 L (6 años)', stock: agotado }
 months: [5, 6, 7, 8, 9]
 summary:
   es: Árbol milenario y sagrado, Monumento Natural de Chile.

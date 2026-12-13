@@ -1,25 +1,22 @@
 // Nursery contact details, used across the site.
-// TODO: replace every placeholder below with the nursery's real details before launch.
+// TODO before launch: register viverosembrandoesperanza.cl and create the hola@ mailbox,
+// and replace the WhatsApp placeholder with the real number.
 
 export const site = {
   name: 'Vivero Sembrando Esperanza',
-  email: 'contacto@viverosembrandoesperanza.cl',
-  /** Digits only, with country code, no "+" (used for wa.me links). */
+  /** Legal name (razón social) and RUT, shown in the footer once set (Ley 19.496 / SERNAC). */
+  legalName: '',
+  rut: '',
+  email: 'hola@viverosembrandoesperanza.cl',
+  /** Digits only, with country code, no "+" (used for wa.me links). TODO: real number. */
   whatsapp: '56900000000',
-  /** As shown on the page. */
-  phone: '+56 9 0000 0000',
+  /** Only the town is published; the exact location is sent when a visit is confirmed. */
   address: {
-    street: 'Camino Ejemplo 123',
     city: 'Villarrica, Región de La Araucanía',
     country: 'Chile',
   },
-  /** Link to the nursery on Google Maps (or any map service). */
-  mapUrl: 'https://maps.google.com/?q=Villarrica,+Chile',
-  instagram: 'https://www.instagram.com/',
-  hours: {
-    es: ['Lunes a viernes: 9:00 – 18:00', 'Sábado: 9:00 – 14:00', 'Domingo: cerrado'],
-    en: ['Monday to Friday: 9:00 – 18:00', 'Saturday: 9:00 – 14:00', 'Sunday: closed'],
-  },
+  /** Leave empty until the account exists; the footer link is hidden when empty. */
+  instagram: '',
 };
 
 export function whatsappLink(message: string) {

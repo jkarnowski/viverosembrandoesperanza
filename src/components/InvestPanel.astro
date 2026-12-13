@@ -1,0 +1,138 @@
+---
+// "Plant in Chile": a side panel in English for international and corporate visitors.
+// Opened by any element with [data-invest-open]. Wording deliberately avoids "invest"/"returns":
+// we sell trees and services, not financial products (see project doc "Website decisions").
+import { site, whatsappLink } from '../data/site';
+
+const message =
+  "Hi! I'm interested in planting native trees in Chile with Vivero Sembrando Esperanza. Could we talk about a project?";
+---
+
+<dialog class="invest-panel" lang="en" aria-labelledby="invest-title">
+  <div class="inner">
+    <button class="close" type="button" data-invest-close aria-label="Close">×</button>
+    <p class="eyebrow">For companies &amp; international partners</p>
+    <h2 id="invest-title">Plant native forests in southern Chile</h2>
+
+    <h3>What we do</h3>
+    <p>
+      Vivero Sembrando Esperanza is a family-run nursery in Villarrica, in Chile's Araucanía region. We grow native
+      Chilean trees from seed for reforestation and restoration projects.
+    </p>
+
+    <h3>Why work with us</h3>
+    <ul>
+      <li>Native species, grown from seed in our own greenhouse.</li>
+      <li>Trees available from April 2027, in orders from 500 trees.</li>
+      <li>Optional add-ons, quoted separately: finding land to buy or lease, planting, and ongoing tree care.</li>
+      <li>A growing network of land conservationists, sustainability experts and tree lovers.</li>
+    </ul>
+    <p class="fine">
+      We supply trees and related services. We do not offer financial investments, returns or carbon credits.
+    </p>
+
+    <h3>How to get started</h3>
+    <p>Message us on WhatsApp, in English or Spanish, and tell us about your goals and timeline.</p>
+    <p class="actions">
+      <a class="button" href={whatsappLink(message)} rel="noopener" data-event="invest_whatsapp">Start on WhatsApp</a>
+      <a class="link-strong" href={`mailto:${site.email}`} data-event="invest_email">{site.email}</a>
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .invest-panel {
+    margin: 0 0 0 auto;
+    width: min(28rem, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow);
+  }
+
+  .invest-panel::backdrop {
+    background: oklch(0.2 0.03 150 / 0.45);
+  }
+
+  .inner {
+    position: relative;
+    padding: 2.5rem 1.5rem 2rem;
+    overflow-y: auto;
+    height: 100%;
+  }
+
+  .close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  h2 {
+    margin-top: 0.25rem;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  .fine {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+  }
+</style>
+
+<script>
+  const panel = document.querySelector<HTMLDialogElement>('.invest-panel');
+  if (panel) {
+    document.querySelectorAll<HTMLElement>('[data-invest-open]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        panel.showModal();
+      });
+    });
+    panel.querySelector('[data-invest-close]')?.addEventListener('click', () => panel.close());
+    // Close when the backdrop (outside the panel content) is clicked.
+    panel.addEventListener('click', (event) => {
+      if (event.target === panel) panel.close();
+    });
+    // Allow sharing a direct link: .../#plant-in-chile opens the panel.
+    if (location.hash === '#plant-in-chile') panel.showModal();
+  }
+</script>

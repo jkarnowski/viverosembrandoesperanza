@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { routePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await getEntry('pages', `privacy.${lang}`);
+if (!page) throw new Error(`Missing src/content/pages/privacy.${lang}.md`);
+const { Content } = await render(page);
+---
+
+<Base
+  lang={lang}
+  title={page.data.title}
+  description={page.data.description}
+  route="privacy"
+  alternates={{ es: routePath('es', 'privacy'), en: routePath('en', 'privacy') }}
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>{page.data.title}</h1>
+      <Content />
+    </div>
+  </section>
+</Base>
