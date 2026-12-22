@@ -12,7 +12,7 @@ conservation: EN
 leaf: evergreen
 soil: { es: 'Volcánico, bien drenado', en: 'Volcanic, well drained' }
 frost: { es: 'Muy resistente (-20 °C)', en: 'Very hardy (-20 °C)' }
-photo: pinones-araucaria.jpg
+photo: plantula-araucaria.jpg
 months: [5, 6, 7, 8, 9]
 summary:
   es: Árbol milenario y sagrado, Monumento Natural de Chile.

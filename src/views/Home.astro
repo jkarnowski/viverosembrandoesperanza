@@ -16,9 +16,10 @@ const { lang } = Astro.props;
 const featured = (await getSpecies(lang)).filter((s) => s.data.featured).slice(0, 3);
 
 const gallery = [
-  { src: 'invernadero-almacigos.jpg', alt: t(lang, 'home.gallery.almacigos') },
-  { src: 'invernadero-plantula-rojiza.jpg', alt: t(lang, 'home.gallery.peumo') },
-  { src: 'quillay-plantulas.jpg', alt: t(lang, 'home.gallery.quillay') },
+  { src: 'invernadero-interior.jpg', alt: t(lang, 'home.gallery.invernadero') },
+  { src: 'pinones-araucaria.jpg', alt: t(lang, 'home.gallery.pinones') },
+  { src: 'fuinque-arbol-joven.jpg', alt: t(lang, 'home.gallery.fuinque') },
+  { src: 'arrayan-joven-flor.jpg', alt: t(lang, 'home.gallery.arrayan') },
   { src: 'notro-en-flor.jpg', alt: t(lang, 'home.gallery.notro') },
 ];
 ---

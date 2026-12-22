@@ -12,6 +12,7 @@ range: { es: Bosques húmedos del centro-sur y sur de Chile, en: Humid forests o
 leaf: evergreen
 soil: { es: 'Húmedo, rico en materia orgánica', en: 'Moist, rich in organic matter' }
 frost: { es: 'Resistente', en: 'Hardy' }
+photo: plantula-fuinque.jpg
 months: [5, 6, 7, 8, 9]
 summary:
   es: Arbolito del bosque húmedo con hojas finamente divididas, como helecho.
