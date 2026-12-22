@@ -15,3 +15,9 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Keep the built site so a preview can be downloaded from the run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: dist
+          retention-days: 7

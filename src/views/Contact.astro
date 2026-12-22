@@ -31,23 +31,17 @@ const { lang } = Astro.props;
         <div class="card">
           <h2>{t(lang, 'contact.email')}</h2>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <h2>{t(lang, 'contact.phone')}</h2>
-          <p><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
         </div>
         <div class="card">
           <h2>{t(lang, 'contact.address')}</h2>
           <address>
-            {site.address.street}<br />
             {site.address.city}<br />
             {site.address.country}
           </address>
-          <p><a href={site.mapUrl} rel="noopener">{t(lang, 'contact.map')} →</a></p>
         </div>
         <div class="card">
           <h2>{t(lang, 'contact.hours')}</h2>
-          <ul>
-            {site.hours[lang].map((line) => <li>{line}</li>)}
-          </ul>
+          <p>{t(lang, 'contact.visitsBody')}</p>
         </div>
       </div>
     </div>

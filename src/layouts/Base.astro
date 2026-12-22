@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuickContact from '../components/QuickContact.astro';
+import InvestPanel from '../components/InvestPanel.astro';
 import { defaultLang, enabledLangs, t, url, type Lang, type Route } from '../i18n/ui';
 
 interface Props {
@@ -24,6 +25,15 @@ const fullTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · ${t(lang
 const absolute = (path: string) => new URL(url(path), Astro.site).href;
 const canonical = absolute(alternates[lang]);
 const multilingual = enabledLangs.length > 1;
+const ogImage = absolute('og-image.jpg');
+// Tells Google which image to use as the nursery's logo in search results.
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteTitle,
+  url: absolute(''),
+  logo: absolute('icon-512.png'),
+};
 ---
 
 <!doctype html>
@@ -42,7 +52,10 @@ const multilingual = enabledLangs.length > 1;
         ))
     }
     {multilingual && <link rel="alternate" hreflang="x-default" href={absolute(alternates[defaultLang])} />}
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="icon" href={url('favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" href={url('icon-192.png')} sizes="192x192" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <meta name="theme-color" content="#2f5d3a" />
 
@@ -52,6 +65,13 @@ const multilingual = enabledLangs.length > 1;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t(lang, 'home.hero.alt')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
@@ -61,5 +81,6 @@ const multilingual = enabledLangs.length > 1;
     </main>
     <Footer lang={lang} />
     <QuickContact lang={lang} />
+    <InvestPanel />
   </body>
 </html>

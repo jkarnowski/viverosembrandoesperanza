@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import TeamMember from '../components/TeamMember.astro';
 import WhyNative from '../components/WhyNative.astro';
 import { team } from '../data/team';
-import { href, routePath, t, type Lang } from '../i18n/ui';
+import { href, routePath, t, url, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -26,6 +26,16 @@ const { Content } = await render(page);
   <section class="section">
     <div class="container prose">
       <h1>{page.data.title}</h1>
+      <figure class="banner">
+        <img
+          src={url('photos/notro-arcoiris-bosque.jpg')}
+          alt={t(lang, 'about.photoAlt')}
+          width="1600"
+          height="1068"
+          decoding="async"
+        />
+        <figcaption>{t(lang, 'about.photoCaption')}</figcaption>
+      </figure>
       <Content />
 
       <WhyNative lang={lang} />
@@ -64,6 +74,25 @@ const { Content } = await render(page);
   .prose > h2,
   .prose :global(.why h2) {
     margin-top: 2.5rem;
+  }
+
+  .banner {
+    margin: 0 0 2rem;
+  }
+
+  .banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .banner figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
   }
 
   .team {
